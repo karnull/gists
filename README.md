@@ -10,7 +10,7 @@ drop any of them onto `$PATH` and use it on its own.
 ### `git_fuzzy.sh`
 ![](.media/git_fuzzy.webp)
 
-Fuzzy pickers for everyday branch, worktree, stash, staging and restore chores, built on `fzf`. Add or
+Fuzzy pickers for everyday branch, worktree, stash, staging, restore and history chores, built on `fzf`. Add or
 remove worktrees, switch to, make local, rebase onto or delete branches, each
 picked from a list with a preview of its recent log. `worktree_check` and
 `branch_check` open a remote branch as a detached checkout, without fetching it
@@ -21,7 +21,9 @@ pick or unpick files with tab to stage or unstage them. A partly staged file
 gets a staged and a modified entry: pick the first to unstage it, the second to
 stage all of it, or neither to leave it be. It needs `fzf` 0.46 or later.
 `restore` discards the unstaged changes to the picked files, after a single
-confirmation for all of them.
+confirmation for all of them. `log_file` lists every file git does not ignore,
+previews each one's history as a one-line graph, and shows the picked file's
+full history.
 
 `branch_switch`, `rebase_branch` and `worktree_switch` take an optional branch
 name to skip the picker; an unknown name is reported and the picker opens
