@@ -437,9 +437,22 @@ restore() {
     git restore -- "${files[@]}"
 }
 
+#- History -----------------------------------------------------------------------------------------
+
+log_file() {
+    cd "$(git rev-parse --show-toplevel)" || exit 1
+
+    local file
+    file=$(git_paths ls-files --cached --others --exclude-standard | sort -u | pick --prompt='log file > ' \
+        --preview 'git log --graph --oneline --decorate --color=always -- {}') || return 0
+    git log --pretty=format:'%C(yellow)%h %C(brightred)%an <%ae> %C(brightgreen)%ad%C(reset)%n%n%s%n%n%b%n' \
+        --date=short --graph -- "$file"
+}
+
+
 #- Entry Point -------------------------------------------------------------------------------------
 
-COMMANDS=(worktree_add worktree_check worktree_switch worktree_delete branch_switch branch_check branch_local branch_delete rebase_branch stash_pop stash_drop stage_select restore)
+COMMANDS=(worktree_add worktree_check worktree_switch worktree_delete branch_switch branch_check branch_local branch_delete rebase_branch stash_pop stash_drop stage_select restore log_file)
 
 usage() {
     cat << EOF
@@ -458,6 +471,7 @@ usage: ${0##*/} <command> [options]
   stash_drop                   delete the picked stashes
   stage_select                 stage the picked changes and unstage the rest, staged ones start picked
   restore                      discard the unstaged changes to the picked files, after one confirmation
+  log_file                     show the full history of the picked file
 EOF
 }
 
